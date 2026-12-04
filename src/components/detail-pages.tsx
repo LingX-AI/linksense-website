@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, BookOpen, FileText, Server } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BookOpen, ClipboardList, Database, FileText, Server, UserCheck } from 'lucide-react'
 import { getUseCases } from '../content'
 import { docsPath, productLinks } from '../lib/site'
 import { useSite } from '../lib/use-site'
@@ -21,7 +21,20 @@ export function CasesPage() {
                 <p className="case-eyebrow">{example.audience}</p>
                 <h2 className="h2">{example.title}</h2>
                 <p>{example.body}</p>
-                <div className="case-output"><FileText size={19} strokeWidth={1.5} aria-hidden="true" /><div><strong>{cases.file}</strong><p>{example.output}</p></div></div>
+                <div className="case-facts">
+                  <div className="case-fact">
+                    <ClipboardList size={19} strokeWidth={1.5} aria-hidden="true" />
+                    <div><strong>{cases.inputsLabel}</strong><p>{example.inputs}</p></div>
+                  </div>
+                  <div className="case-fact">
+                    <FileText size={19} strokeWidth={1.5} aria-hidden="true" />
+                    <div><strong>{cases.file}</strong><p>{example.output}</p></div>
+                  </div>
+                  <div className="case-fact">
+                    <UserCheck size={19} strokeWidth={1.5} aria-hidden="true" />
+                    <div><strong>{cases.reviewLabel}</strong><p>{example.review}</p></div>
+                  </div>
+                </div>
               </div>
               <div className={`case-art case-art--${example.id}`}>
                 {example.id === 'procurement' ? <Deliverables />
@@ -31,12 +44,19 @@ export function CasesPage() {
                       <strong>{cases.briefFile}</strong>
                       <ol>{[cases.briefPointOne, cases.briefPointTwo, cases.briefPointThree].map((line) => <li key={line}>{line}</li>)}</ol>
                     </div>
-                  ) : (
+                  ) : example.id === 'knowledge' ? (
                     <div className="source-note">
                       <BookOpen size={26} strokeWidth={1.4} aria-hidden="true" />
                       <strong>{cases.question}</strong>
                       <p>{cases.answer}</p>
                       <span>{cases.reference}</span>
+                    </div>
+                  ) : (
+                    <div className="source-note">
+                      <Database size={26} strokeWidth={1.4} aria-hidden="true" />
+                      <strong>{cases.systemsQuestion}</strong>
+                      <p>{cases.systemsAnswer}</p>
+                      <span>{cases.systemsSource}</span>
                     </div>
                   )}
               </div>

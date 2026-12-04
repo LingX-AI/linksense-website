@@ -1,5 +1,5 @@
 import {
-  ArrowRight, ArrowUpRight, BookOpen, ClipboardList, FileSpreadsheet, FileText, Globe2,
+  ArrowRight, ArrowUpRight, BookOpen, ClipboardList, Database, FileSpreadsheet, FileText, Globe2,
   Monitor, Play, Scale, Server, Share2, Star,
 } from 'lucide-react'
 import { getUseCases } from '../content'
@@ -118,7 +118,7 @@ function TeamSection() {
   )
 }
 
-const caseIcons = { procurement: Scale, reporting: ClipboardList, knowledge: BookOpen }
+const caseIcons = { procurement: Scale, reporting: ClipboardList, knowledge: BookOpen, systems: Database }
 
 function UseCasePreview() {
   const { copy } = useSite()
