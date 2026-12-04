@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, BookOpen, FileText, Server } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BookOpen, ClipboardList, Database, FileText, Server, UserCheck } from 'lucide-react'
 import { getUseCases } from '../content'
 import { docsPath, productLinks } from '../lib/site'
 import { useSite } from '../lib/use-site'
@@ -26,9 +26,19 @@ export function CasesPage() {
                   <p className="case-eyebrow">{example.audience}</p>
                   <MaskedText as="h2" className="section-title case-title">{example.title}</MaskedText>
                   <Reveal as="p" className="case-body" delay={0.05}>{example.body}</Reveal>
-                  <Reveal className="case-output" delay={0.1}>
-                    <FileText size={19} strokeWidth={1.5} aria-hidden="true" />
-                    <div><strong>{cases.file}</strong><p>{example.output}</p></div>
+                  <Reveal className="case-facts" delay={0.1}>
+                    <div className="case-fact">
+                      <ClipboardList size={19} strokeWidth={1.5} aria-hidden="true" />
+                      <div><strong>{cases.inputsLabel}</strong><p>{example.inputs}</p></div>
+                    </div>
+                    <div className="case-fact">
+                      <FileText size={19} strokeWidth={1.5} aria-hidden="true" />
+                      <div><strong>{cases.file}</strong><p>{example.output}</p></div>
+                    </div>
+                    <div className="case-fact">
+                      <UserCheck size={19} strokeWidth={1.5} aria-hidden="true" />
+                      <div><strong>{cases.reviewLabel}</strong><p>{example.review}</p></div>
+                    </div>
                   </Reveal>
                 </div>
                 <Reveal className={`case-art case-art--${example.id}`} distance={50}>
@@ -39,12 +49,19 @@ export function CasesPage() {
                         <strong>{cases.briefFile}</strong>
                         <ol>{[cases.briefPointOne, cases.briefPointTwo, cases.briefPointThree].map((line) => <li key={line}>{line}</li>)}</ol>
                       </div>
-                    ) : (
+                    ) : example.id === 'knowledge' ? (
                       <div className="source-note">
                         <BookOpen size={26} strokeWidth={1.4} aria-hidden="true" />
                         <strong>{cases.question}</strong>
                         <p>{cases.answer}</p>
                         <span>{cases.reference}</span>
+                      </div>
+                    ) : (
+                      <div className="source-note">
+                        <Database size={26} strokeWidth={1.4} aria-hidden="true" />
+                        <strong>{cases.systemsQuestion}</strong>
+                        <p>{cases.systemsAnswer}</p>
+                        <span>{cases.systemsSource}</span>
                       </div>
                     )}
                 </Reveal>

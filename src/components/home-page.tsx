@@ -280,6 +280,7 @@ function UseCases() {
     { image: 'workspace-result', ratio: 'portrait' as const, preview: 'workspace-teaser' },
     { image: 'menu-use-cases', ratio: 'square' as const },
     { image: 'signal', ratio: 'portrait' as const },
+    { image: 'connections', ratio: 'portrait' as const },
   ]
   return (
     <section className="work" aria-labelledby="scenarios-title">

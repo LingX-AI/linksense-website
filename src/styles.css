@@ -967,10 +967,12 @@ main:focus { outline: none; }
 .case-eyebrow { margin: 0; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .13em; text-transform: uppercase; color: var(--color-muted); }
 .case-title { font-size: clamp(2rem, 3.4vw, 3.4rem); }
 .case-body { margin: 0; max-width: 46ch; color: var(--color-muted); font-size: 1rem; line-height: 1.6; }
-.case-output { display: flex; gap: .75rem; margin-top: .5rem; padding-top: 1rem; border-top: 1px solid var(--color-line); width: 100%; font-size: .9rem; }
-.case-output svg { flex-shrink: 0; margin-top: .15rem; color: var(--color-muted); }
-.case-output strong { font-weight: 500; }
-.case-output p { margin: .15rem 0 0; color: var(--color-muted); }
+.case-facts { display: grid; width: 100%; margin-top: .5rem; border-top: 1px solid var(--color-line); font-size: .9rem; }
+.case-fact { display: flex; gap: .75rem; padding-block: .8rem; border-bottom: 1px solid var(--color-line); }
+.case-fact:last-child { border-bottom: 0; padding-bottom: 0; }
+.case-fact svg { flex-shrink: 0; margin-top: .15rem; color: var(--color-muted); }
+.case-fact strong { font-weight: 500; }
+.case-fact p { margin: .15rem 0 0; color: var(--color-muted); }
 .case-art {
   position: relative;
   display: grid;
@@ -983,6 +985,7 @@ main:focus { outline: none; }
 .case-art--procurement { background: var(--color-tint-lilac); }
 .case-art--reporting { background: var(--color-tint-sand); }
 .case-art--knowledge { background: var(--color-tint-mint); }
+.case-art--systems { background: var(--color-tint-sand); }
 
 .deliverable-art {
   position: relative;
