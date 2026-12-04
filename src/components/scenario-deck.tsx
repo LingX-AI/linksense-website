@@ -1,10 +1,10 @@
-import { ArrowRight, ArrowUpRight, BookOpen, Check, ClipboardList, FileSpreadsheet, FileText, Quote, Scale } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BookOpen, Check, ClipboardList, Database, FileSpreadsheet, FileText, Quote, Scale } from 'lucide-react'
 import { useState } from 'react'
 import { getUseCases } from '../content'
 import { useSite } from '../lib/use-site'
 import { SiteLink } from './site-shell'
 
-const caseIcons = { procurement: Scale, reporting: ClipboardList, knowledge: BookOpen }
+const caseIcons = { procurement: Scale, reporting: ClipboardList, knowledge: BookOpen, systems: Database }
 
 function ComparisonPaper() {
   const { copy: { home } } = useSite()
@@ -50,6 +50,18 @@ function AnswerPaper() {
   )
 }
 
+function SystemPaper() {
+  const { copy: { cases } } = useSite()
+  return (
+    <figure className="task-paper task-paper--answer">
+      <Database size={27} strokeWidth={1.5} className="task-quote-mark" aria-hidden="true" />
+      <figcaption><strong>{cases.systemsQuestion}</strong></figcaption>
+      <blockquote>{cases.systemsAnswer}</blockquote>
+      <div className="task-citation"><Database size={16} aria-hidden="true" /><span>{cases.systemsSource}</span><ArrowUpRight size={14} aria-hidden="true" /></div>
+    </figure>
+  )
+}
+
 export function ScenarioDeck() {
   const { copy: { home, cases } } = useSite()
   const [selected, setSelected] = useState('procurement')
@@ -73,7 +85,7 @@ export function ScenarioDeck() {
                   <Icon size={22} strokeWidth={1.6} aria-hidden="true" /><span>{title}</span><span className="task-pick-indicator" aria-hidden="true"><Check size={14} /></span>
                 </button></h3>
                 <div className="task-artifact">
-                  {id === 'procurement' ? <ComparisonPaper /> : id === 'reporting' ? <BriefPaper /> : <AnswerPaper />}
+                  {id === 'procurement' ? <ComparisonPaper /> : id === 'reporting' ? <BriefPaper /> : id === 'knowledge' ? <AnswerPaper /> : <SystemPaper />}
                 </div>
                 <div className="task-folio-foot">
                   <p>{output}</p>

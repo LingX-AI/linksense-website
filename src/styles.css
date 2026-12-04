@@ -456,7 +456,7 @@ a { text-underline-offset: .25em; }
 .task-heading-copy { max-width: 52rem; }
 .task-heading p { max-width: 60ch; margin: var(--flow-copy-gap) 0 0; color: var(--color-muted); font-size: 1rem; line-height: 1.65; text-wrap: pretty; }
 .task-heading > .arrow-link { justify-self: center; min-height: 2.75rem; font-size: .875rem; }
-.task-deck { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
+.task-deck { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
 .task-folio { position: relative; isolation: isolate; display: flex; flex-direction: column; min-width: 0; padding-block-end: .5rem; color: var(--color-ink); }
 .task-folio::before { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: 1rem; background: var(--color-stage); clip-path: polygon(0 0, 62% 0, calc(62% + 1rem) 1rem, 100% 1rem, 100% 100%, 0 100%); }
 .task-folio[data-selected="true"] { color: var(--color-on-action); }

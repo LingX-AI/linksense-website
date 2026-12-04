@@ -1,10 +1,10 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, ClipboardList, FileSpreadsheet, FileText, Quote, Scale } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, ClipboardList, Database, FileSpreadsheet, FileText, Quote, Scale, UserCheck } from 'lucide-react'
 import { getUseCases } from '../content'
 import { productLinks } from '../lib/site'
 import { useSite } from '../lib/use-site'
 import './case-studies.css'
 
-const caseIcons = { procurement: Scale, reporting: ClipboardList, knowledge: BookOpen }
+const caseIcons = { procurement: Scale, reporting: ClipboardList, knowledge: BookOpen, systems: Database }
 type CaseExample = ReturnType<typeof getUseCases>[number]
 
 function CaseCopy({ example }: { example: CaseExample }) {
@@ -13,9 +13,19 @@ function CaseCopy({ example }: { example: CaseExample }) {
     <div className="cases-copy">
       <h2 className="h2" id={`${example.id}-title`}>{example.title}</h2>
       <p>{example.body}</p>
-      <div className="cases-outcome">
-        <span><Check size={16} aria-hidden="true" />{cases.file}</span>
-        <p>{example.output}</p>
+      <div className="cases-facts">
+        <div className="cases-fact">
+          <span><ClipboardList size={16} aria-hidden="true" />{cases.inputsLabel}</span>
+          <p>{example.inputs}</p>
+        </div>
+        <div className="cases-fact">
+          <span><FileText size={16} aria-hidden="true" />{cases.file}</span>
+          <p>{example.output}</p>
+        </div>
+        <div className="cases-fact">
+          <span><UserCheck size={16} aria-hidden="true" />{cases.reviewLabel}</span>
+          <p>{example.review}</p>
+        </div>
       </div>
     </div>
   )
@@ -80,10 +90,23 @@ function KnowledgeResult() {
   )
 }
 
+function SystemResult() {
+  const { copy: { cases } } = useSite()
+  return (
+    <div className="cases-result-stage cases-result-stage--systems">
+      <figure className="cases-sheet cases-sheet--answer">
+        <figcaption><Database size={25} strokeWidth={1.5} aria-hidden="true" /><strong>{cases.systemsQuestion}</strong></figcaption>
+        <blockquote>{cases.systemsAnswer}</blockquote>
+        <p className="cases-citation"><Database size={18} aria-hidden="true" /><span>{cases.systemsSource}</span></p>
+      </figure>
+    </div>
+  )
+}
+
 export function CasesPage() {
   const { copy: { cases, nav } } = useSite()
   const examples = getUseCases(cases)
-  const [procurement, reporting, knowledge] = examples
+  const [procurement, reporting, knowledge, systems] = examples
   return (
     <div className="cases-page">
       <section className="cases-hero hero--cases" aria-labelledby="page-title">
@@ -124,6 +147,10 @@ export function CasesPage() {
               <KnowledgeResult />
             </article>
           </div>
+          <article className="cases-feature cases-feature--systems" id="systems" aria-labelledby="systems-title">
+            <CaseCopy example={systems} />
+            <SystemResult />
+          </article>
           <p className="cases-disclosure">{cases.examplesNote}</p>
         </div>
       </section>
