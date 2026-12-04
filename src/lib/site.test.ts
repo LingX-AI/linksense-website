@@ -70,7 +70,13 @@ describe('library and deployment content contracts', () => {
         id: 'knowledge',
         audience: 'Team enablement',
         title: 'Find the rule with its source',
-        output: 'An answer with references you can inspect.',
+        output: 'An answer with sources you can inspect, and an explicit note when the material does not cover something.',
+      },
+      {
+        id: 'systems',
+        audience: 'System integration',
+        title: 'Check records in a business system',
+        output: 'An answer that states the scope and dates it covers.',
       },
     ])
   })

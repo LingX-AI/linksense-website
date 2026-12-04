@@ -33,9 +33,22 @@ export function getCopy(locale: unknown): SiteCopy {
 
 export function getUseCases(copy: SiteCopy['cases']) {
   return [
-    { id: 'procurement', audience: copy.teams, title: copy.procurement, body: copy.procurementBody, output: copy.procurementOutput },
-    { id: 'reporting', audience: copy.operations, title: copy.brief, body: copy.briefBody, output: copy.briefOutput },
-    { id: 'knowledge', audience: copy.enablement, title: copy.knowledge, body: copy.knowledgeBody, output: copy.knowledgeOutput },
+    {
+      id: 'procurement', audience: copy.teams, title: copy.procurement, body: copy.procurementBody,
+      inputs: copy.procurementInputs, output: copy.procurementOutput, review: copy.procurementReview,
+    },
+    {
+      id: 'reporting', audience: copy.operations, title: copy.brief, body: copy.briefBody,
+      inputs: copy.briefInputs, output: copy.briefOutput, review: copy.briefReview,
+    },
+    {
+      id: 'knowledge', audience: copy.enablement, title: copy.knowledge, body: copy.knowledgeBody,
+      inputs: copy.knowledgeInputs, output: copy.knowledgeOutput, review: copy.knowledgeReview,
+    },
+    {
+      id: 'systems', audience: copy.integration, title: copy.systems, body: copy.systemsBody,
+      inputs: copy.systemsInputs, output: copy.systemsOutput, review: copy.systemsReview,
+    },
   ] as const
 }
 

@@ -731,8 +731,10 @@ main:focus { outline: none; }
 .case-entry-icon { display: inline-grid; place-items: center; margin-inline-start: auto; color: var(--color-accent); }
 .case-entry-copy h2 { max-width: 17ch; margin: 0; font-size: clamp(1.55rem, 1.15rem + 1.2vw, 2.2rem); font-weight: 600; line-height: 1.08; letter-spacing: -.045em; text-wrap: balance; }
 .case-entry-copy > p { max-width: 40ch; margin: 0; color: var(--color-muted); font-size: .85rem; line-height: 1.6; text-wrap: pretty; }
-.case-output { width: 100%; margin-top: .35rem; padding-top: .7rem; border-top: 1px solid var(--color-line); }
-.case-output p { max-width: 37ch; margin: .2rem 0 0; color: var(--color-ink); font-size: .8rem; line-height: 1.5; }
+.case-facts { display: grid; gap: .6rem; width: 100%; margin-top: .35rem; padding-top: .7rem; border-top: 1px solid var(--color-line); }
+.case-fact { display: grid; gap: .15rem; }
+.case-fact .mono-label { display: flex; align-items: center; gap: .35rem; }
+.case-fact > p { max-width: 37ch; margin: 0; color: var(--color-ink); font-size: .8rem; line-height: 1.5; }
 .case-artifact {
   min-width: 0;
   overflow: clip;

@@ -1,5 +1,5 @@
 import {
-  ArrowRight, ArrowUpRight, BookOpen, ClipboardList, FileText, Layers3, Scale, Server, ShieldCheck, Star, Workflow,
+  ArrowRight, ArrowUpRight, BookOpen, ClipboardList, Database, FileText, Layers3, Scale, Server, ShieldCheck, Star, UserCheck, Workflow,
 } from 'lucide-react'
 import { useRef } from 'react'
 import { getDeploymentProfiles, getUseCases } from '../content'
@@ -8,14 +8,14 @@ import { docsPath, productLinks } from '../lib/site'
 import { useSite } from '../lib/use-site'
 import { Deliverables, GovernanceDetails, PageIntro, ScreenshotPlaceholder } from './visuals'
 
-const caseIcons = { procurement: Scale, reporting: ClipboardList, knowledge: BookOpen }
+const caseIcons = { procurement: Scale, reporting: ClipboardList, knowledge: BookOpen, systems: Database }
 
 const hostingGovernanceMotion: readonly MotionAccentStep[] = [
   { selector: '.diagram-path', from: 'scaleY(0)', duration: 0.36 },
   { selector: '.deployment-models', from: 'translateY(-4px)', duration: 0.34, delay: 0.36 },
 ]
 
-function CaseArtifact({ id }: { id: 'procurement' | 'reporting' | 'knowledge' }) {
+function CaseArtifact({ id }: { id: 'procurement' | 'reporting' | 'knowledge' | 'systems' }) {
   const { copy } = useSite()
   const cases = copy.cases
 
@@ -54,13 +54,17 @@ function CaseArtifact({ id }: { id: 'procurement' | 'reporting' | 'knowledge' })
       <div className="qa-thread">
         <div className="qa-turn">
           <span className="qa-mark" aria-hidden="true">Q</span>
-          <p>{cases.question}</p>
+          <p>{id === 'knowledge' ? cases.question : cases.systemsQuestion}</p>
         </div>
         <div className="qa-turn qa-turn--answer">
           <span className="qa-mark" aria-hidden="true">A</span>
-          <p>{cases.answer}</p>
+          <p>{id === 'knowledge' ? cases.answer : cases.systemsAnswer}</p>
         </div>
-        <p className="qa-source"><BookOpen size={14} aria-hidden="true" />{cases.reference}</p>
+        <p className="qa-source">
+          {id === 'knowledge'
+            ? <><BookOpen size={14} aria-hidden="true" />{cases.reference}</>
+            : <><Database size={14} aria-hidden="true" />{cases.systemsSource}</>}
+        </p>
       </div>
     </div>
   )
@@ -89,7 +93,7 @@ function CaseCatalog() {
           <p className="catalog-note">{cases.examplesNote}</p>
         </aside>
         <div className="catalog-list">
-          {useCases.map(({ id, audience, title, body, output }, index) => {
+          {useCases.map(({ id, audience, title, body, inputs, output, review }, index) => {
             const Icon = caseIcons[id]
             return (
               <article className={`case-entry case-entry--${id}`} id={id} key={id}>
@@ -101,9 +105,19 @@ function CaseCatalog() {
                   </div>
                   <h2>{title}</h2>
                   <p>{body}</p>
-                  <div className="case-output">
-                    <span className="mono-label">{cases.file}</span>
-                    <p>{output}</p>
+                  <div className="case-facts">
+                    <div className="case-fact">
+                      <span className="mono-label"><ClipboardList size={13} aria-hidden="true" />{cases.inputsLabel}</span>
+                      <p>{inputs}</p>
+                    </div>
+                    <div className="case-fact">
+                      <span className="mono-label"><FileText size={13} aria-hidden="true" />{cases.file}</span>
+                      <p>{output}</p>
+                    </div>
+                    <div className="case-fact">
+                      <span className="mono-label"><UserCheck size={13} aria-hidden="true" />{cases.reviewLabel}</span>
+                      <p>{review}</p>
+                    </div>
                   </div>
                 </div>
                 <div className={`case-artifact case-artifact--${id}`} role="group" aria-label={`${cases.file}: ${title}`}>

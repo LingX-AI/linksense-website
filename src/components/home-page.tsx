@@ -1,5 +1,5 @@
 import {
-  ArrowRight, ArrowUpRight, BookOpen, Boxes, ClipboardList,
+  ArrowRight, ArrowUpRight, BookOpen, Boxes, ClipboardList, Database,
   Globe2, Play, Scale, Server, Share2, Star,
 } from 'lucide-react'
 import { getDeploymentProfiles, getUseCases } from '../content'
@@ -9,7 +9,7 @@ import { MediaLink } from './media'
 import { SiteLink } from './site-shell'
 import { GovernanceDetails, ScreenshotPlaceholder } from './visuals'
 
-const caseIcons = { procurement: Scale, reporting: ClipboardList, knowledge: BookOpen }
+const caseIcons = { procurement: Scale, reporting: ClipboardList, knowledge: BookOpen, systems: Database }
 
 function HomeIntro() {
   const { copy } = useSite()
