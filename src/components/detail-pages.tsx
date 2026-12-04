@@ -1,14 +1,14 @@
 import {
-  ArrowRight, ArrowUpRight, BookOpen, ClipboardList, FileText, Scale, Server,
+  ArrowRight, ArrowUpRight, BookOpen, ClipboardList, Database, FileText, Scale, Server, UserCheck,
 } from 'lucide-react'
 import { getUseCases } from '../content'
 import { docsPath, productLinks } from '../lib/site'
 import { useSite } from '../lib/use-site'
 import { Deliverables, GovernanceDetails, Hero } from './visuals'
 
-const caseIcons = { procurement: Scale, reporting: ClipboardList, knowledge: BookOpen }
+const caseIcons = { procurement: Scale, reporting: ClipboardList, knowledge: BookOpen, systems: Database }
 
-function StoryVisual({ id }: { id: 'procurement' | 'reporting' | 'knowledge' }) {
+function StoryVisual({ id }: { id: 'procurement' | 'reporting' | 'knowledge' | 'systems' }) {
   const { copy } = useSite()
   const { cases, home } = copy
 
@@ -44,18 +44,37 @@ function StoryVisual({ id }: { id: 'procurement' | 'reporting' | 'knowledge' }) 
     )
   }
 
+  if (id === 'knowledge') {
+    return (
+      <div className="exo-detail-visual exo-detail-visual--knowledge">
+        <div className="exo-detail-source">
+          <div className="source-note">
+            <BookOpen size={26} strokeWidth={1.4} aria-hidden="true" />
+            <strong>{cases.question}</strong>
+            <p>{cases.answer}</p>
+            <span>{cases.reference}</span>
+          </div>
+        </div>
+        <figure className="exo-detail-shot exo-detail-shot--wide">
+          <img src="/media/skills.webp" alt={home.skillsAlt} width="1152" height="548"
+            loading="lazy" decoding="async" />
+        </figure>
+      </div>
+    )
+  }
+
   return (
-    <div className="exo-detail-visual exo-detail-visual--knowledge">
+    <div className="exo-detail-visual exo-detail-visual--systems">
       <div className="exo-detail-source">
         <div className="source-note">
-          <BookOpen size={26} strokeWidth={1.4} aria-hidden="true" />
-          <strong>{cases.question}</strong>
-          <p>{cases.answer}</p>
-          <span>{cases.reference}</span>
+          <Database size={26} strokeWidth={1.4} aria-hidden="true" />
+          <strong>{cases.systemsQuestion}</strong>
+          <p>{cases.systemsAnswer}</p>
+          <span>{cases.systemsSource}</span>
         </div>
       </div>
       <figure className="exo-detail-shot exo-detail-shot--wide">
-        <img src="/media/skills.webp" alt={home.skillsAlt} width="1152" height="548"
+        <img src="/media/workspace.webp" alt={home.workspaceAlt} width="1152" height="548"
           loading="lazy" decoding="async" />
       </figure>
     </div>
@@ -97,9 +116,19 @@ export function CasesPage() {
                     </p>
                     <h3 className="exo-detail-story-title" id={`${example.id}-title`}>{example.title}</h3>
                     <p className="exo-detail-story-body">{example.body}</p>
-                    <div className="exo-detail-output">
-                      <p className="exo-detail-label">{cases.file}</p>
-                      <p>{example.output}</p>
+                    <div className="exo-detail-facts">
+                      <div className="exo-detail-fact">
+                        <p className="exo-detail-label"><ClipboardList size={15} strokeWidth={1.5} aria-hidden="true" />{cases.inputsLabel}</p>
+                        <p>{example.inputs}</p>
+                      </div>
+                      <div className="exo-detail-fact">
+                        <p className="exo-detail-label"><FileText size={15} strokeWidth={1.5} aria-hidden="true" />{cases.file}</p>
+                        <p>{example.output}</p>
+                      </div>
+                      <div className="exo-detail-fact">
+                        <p className="exo-detail-label"><UserCheck size={15} strokeWidth={1.5} aria-hidden="true" />{cases.reviewLabel}</p>
+                        <p>{example.review}</p>
+                      </div>
                     </div>
                   </header>
                   <StoryVisual id={example.id} />

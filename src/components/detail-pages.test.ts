@@ -29,10 +29,10 @@ describe('detail page bodies keep their editorial anchors and real content', () 
     const html = render('cases', locale)
     const cases = getCopy(locale).cases
 
-    for (const id of ['examples', 'procurement', 'reporting', 'knowledge', 'capability-sharing']) {
+    for (const id of ['examples', 'procurement', 'reporting', 'knowledge', 'systems', 'capability-sharing']) {
       expect(html).toContain(`id="${id}"`)
     }
-    for (const id of ['examples-title', 'procurement-title', 'reporting-title', 'knowledge-title', 'handoff-title']) {
+    for (const id of ['examples-title', 'procurement-title', 'reporting-title', 'knowledge-title', 'systems-title', 'handoff-title']) {
       expect(html).toContain(`id="${id}"`)
     }
     expect(html).toContain('aria-labelledby="examples-title"')
@@ -50,6 +50,9 @@ describe('detail page bodies keep their editorial anchors and real content', () 
     expect(html).toContain(cases.question)
     expect(html).toContain(cases.answer)
     expect(html).toContain(cases.reference)
+    expect(html).toContain(cases.systemsQuestion)
+    expect(html).toContain(cases.systemsAnswer)
+    expect(html).toContain(cases.systemsSource)
     expect(html).toContain(cases.handoff)
     expect(html).toContain(cases.handoffBody)
     expect(html).toContain(productLinks.demo)

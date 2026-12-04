@@ -177,6 +177,9 @@
 .exo-detail-story--knowledge .exo-detail-story-head { grid-column: 1 / span 4; }
 .exo-detail-story--knowledge .exo-detail-visual { grid-column: 5 / -1; }
 
+.exo-detail-story--systems .exo-detail-story-head { grid-column: 1 / span 5; }
+.exo-detail-story--systems .exo-detail-visual { grid-column: 6 / -1; }
+
 .exo-detail-story-title {
   margin: 0;
   overflow-wrap: break-word;
@@ -197,26 +200,30 @@
   text-wrap: pretty;
 }
 
-.exo-detail-output {
+.exo-detail-facts {
   display: grid;
-  gap: .45rem;
+  gap: 1rem;
   width: 100%;
   margin-block-start: .35rem;
   padding-block-start: 1.2rem;
   border-top: 1px solid var(--xd-hairline);
 }
 
-.exo-detail-output p {
-  margin: 0;
+.exo-detail-fact {
+  display: grid;
+  gap: .3rem;
 }
 
-.exo-detail-story .exo-detail-label svg { color: var(--xd-accent); }
-
-.exo-detail-output p:last-child {
+.exo-detail-fact p {
+  margin: 0;
   max-width: 46ch;
+  color: var(--xd-muted);
   font-size: .98rem;
   line-height: 1.55;
 }
+
+.exo-detail-fact .exo-detail-label { margin: 0; }
+.exo-detail-story .exo-detail-label svg { color: var(--xd-accent); }
 
 .exo-detail-visual {
   min-width: 0;
@@ -308,7 +315,8 @@
 
 /* ProjectCollage: the accessible reference note is the lead, the product
    directory is the offset supporting image. */
-.exo-detail-visual--knowledge {
+.exo-detail-visual--knowledge,
+.exo-detail-visual--systems {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
   align-items: center;
@@ -346,7 +354,8 @@
   font-size: .85rem;
 }
 
-.exo-detail-visual--knowledge .exo-detail-shot {
+.exo-detail-visual--knowledge .exo-detail-shot,
+.exo-detail-visual--systems .exo-detail-shot {
   margin-block-start: clamp(2rem, 6vw, 6rem);
 }
 
@@ -671,16 +680,19 @@
   .exo-detail-story--procurement .exo-detail-story-head,
   .exo-detail-story--reporting .exo-detail-story-head,
   .exo-detail-story--knowledge .exo-detail-story-head,
+  .exo-detail-story--systems .exo-detail-story-head,
   .exo-detail-story--procurement .exo-detail-visual,
   .exo-detail-story--reporting .exo-detail-visual,
-  .exo-detail-story--knowledge .exo-detail-visual {
+  .exo-detail-story--knowledge .exo-detail-visual,
+  .exo-detail-story--systems .exo-detail-visual {
     grid-column: 1 / -1;
     grid-row: auto;
   }
 
   .exo-detail-visual--procurement,
   .exo-detail-visual--reporting,
-  .exo-detail-visual--knowledge {
+  .exo-detail-visual--knowledge,
+  .exo-detail-visual--systems {
     padding-block-start: 0;
   }
 
