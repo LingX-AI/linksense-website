@@ -37,8 +37,9 @@ export function SiteLink({ page, language, hash, children, ...props }: {
 function Brand() {
   return (
     <>
-      <img className="only-light brand-lockup" src="/brand/linksense-lockup-light.svg" alt="LinkSense" width="520" height="100" />
-      <img className="only-dark brand-lockup" src="/brand/linksense-lockup-dark.svg" alt="LinkSense" width="393" height="76" />
+      <img className="brand-mark only-light" src="/brand/linksense-icon.png" alt="" width="37" height="37" aria-hidden="true" />
+      <img className="brand-mark only-dark" src="/brand/linksense-icon-dark.png" alt="" width="37" height="37" aria-hidden="true" />
+      <span className="brand-word">LinkSense</span>
     </>
   )
 }
@@ -178,7 +179,7 @@ function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <SiteLink page="home" aria-label="LinkSense"><Brand /></SiteLink>
+            <SiteLink page="home" className="site-brand" aria-label="LinkSense"><Brand /></SiteLink>
             <p>{copy.footer.source}</p>
           </div>
           <nav className="footer-nav" aria-label={copy.nav.footer}>

@@ -1,8 +1,8 @@
-import { ArrowRight, ArrowUpRight, BookOpen, ClipboardList, Database, FileText, Server, UserCheck } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ClipboardList, FileText, Server, UserCheck } from 'lucide-react'
 import { getUseCases } from '../content'
 import { docsPath, productLinks } from '../lib/site'
 import { useSite } from '../lib/use-site'
-import { Deliverables, GovernanceDetails, Hero, SectionHead } from './visuals'
+import { GovernanceDetails, Hero, SectionHead } from './visuals'
 
 export function CasesPage() {
   const { copy } = useSite()
@@ -37,28 +37,8 @@ export function CasesPage() {
                 </div>
               </div>
               <div className={`case-art case-art--${example.id}`}>
-                {example.id === 'procurement' ? <Deliverables />
-                  : example.id === 'reporting' ? (
-                    <div className="paper-brief" aria-hidden="true">
-                      <FileText size={26} strokeWidth={1.4} />
-                      <strong>{cases.briefFile}</strong>
-                      <ol>{[cases.briefPointOne, cases.briefPointTwo, cases.briefPointThree].map((line) => <li key={line}>{line}</li>)}</ol>
-                    </div>
-                  ) : example.id === 'knowledge' ? (
-                    <div className="source-note">
-                      <BookOpen size={26} strokeWidth={1.4} aria-hidden="true" />
-                      <strong>{cases.question}</strong>
-                      <p>{cases.answer}</p>
-                      <span>{cases.reference}</span>
-                    </div>
-                  ) : (
-                    <div className="source-note">
-                      <Database size={26} strokeWidth={1.4} aria-hidden="true" />
-                      <strong>{cases.systemsQuestion}</strong>
-                      <p>{cases.systemsAnswer}</p>
-                      <span>{cases.systemsSource}</span>
-                    </div>
-                  )}
+                <img className="only-light" src={`/media/case-${example.id}.webp`} alt="" loading="lazy" decoding="async" />
+                <img className="only-dark" src={`/media/case-${example.id}-dark.webp`} alt="" loading="lazy" decoding="async" />
               </div>
             </article>
           ))}
@@ -67,7 +47,8 @@ export function CasesPage() {
       <section className="section section--soft" id="capability-sharing" aria-labelledby="handoff-title">
         <div className="container handoff">
           <div className="handoff-image">
-            <img src="/media/team-app.webp" alt={cases.appAlt} width="1152" height="548" loading="lazy" decoding="async" />
+            <img className="only-light" src="/media/team-app.webp" alt={cases.appAlt} width="1440" height="810" loading="lazy" decoding="async" />
+            <img className="only-dark" src="/media/team-app-dark.webp" alt={cases.appAlt} width="1440" height="810" loading="lazy" decoding="async" />
           </div>
           <div>
             <h2 className="h2" id="handoff-title">{cases.handoff}</h2>

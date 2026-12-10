@@ -1,4 +1,4 @@
-import { ArrowUpRight, ClipboardCheck, FileSpreadsheet, FileText, KeyRound, Layers3, Network, Server, Workflow } from 'lucide-react'
+import { ArrowUpRight, ClipboardCheck, FileSpreadsheet, FileText, KeyRound, Network } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useSite } from '../lib/use-site'
@@ -31,9 +31,9 @@ function HeroBackground() {
   return (
     <div className="hero-bg" aria-hidden="true">
       <GradientWaves
-        horizonColor={dark ? '#2c1850' : '#8b5cf6'}
-        waveColor={dark ? '#7c5cf0' : '#b7a4ec'}
-        crestColor={dark ? '#ded3ff' : '#ffffff'}
+        horizonColor={dark ? '#0f2350' : '#3b66f5'}
+        waveColor={dark ? '#2f55c7' : '#a8c2ff'}
+        crestColor={dark ? '#d9e5ff' : '#ffffff'}
         lightMode={!dark}
         speed={0.35}
         amplitude={2.4}
@@ -100,13 +100,8 @@ export function GovernanceDetails() {
   return (
     <div className="governance-grid">
       <figure className="hosting-diagram">
-        <figcaption><Server size={18} strokeWidth={1.6} aria-hidden="true" />{hosting.deployment}</figcaption>
-        <div className="deployment-inner">
-          <div><Workflow size={22} strokeWidth={1.6} aria-hidden="true" />{hosting.workers}</div>
-          <div><Layers3 size={22} strokeWidth={1.6} aria-hidden="true" />{hosting.capabilities}</div>
-        </div>
-        <span className="diagram-path" aria-hidden="true" />
-        <div className="deployment-models"><Network size={18} strokeWidth={1.6} aria-hidden="true" />{hosting.models}</div>
+        <img className="only-light" src="/media/hosting-diagram.webp" alt={hosting.deployment} width="1440" height="810" loading="lazy" decoding="async" />
+        <img className="only-dark" src="/media/hosting-diagram-dark.webp" alt={hosting.deployment} width="1440" height="810" loading="lazy" decoding="async" />
       </figure>
       <dl className="governance-list">
         {controls.map(({ icon: Icon, title, body }) => (

@@ -1,6 +1,6 @@
 import {
   ArrowRight, ArrowUpRight, BookOpen, ClipboardList, Database, FileSpreadsheet, FileText, Globe2,
-  Monitor, Play, Scale, Server, Share2, Star,
+  Monitor, Scale, Server, Share2, Star,
 } from 'lucide-react'
 import { getUseCases } from '../content'
 import { docsPath, productLinks } from '../lib/site'
@@ -53,9 +53,14 @@ function WorkspaceShowcase() {
       <div className="container">
         <SectionHead id="workspace-title" title={[home.overview, home.overviewResult]} body={home.overviewBody} />
         <figure className="workspace-frame">
-          <Poster name="workspace-result" alt={home.workspaceAlt} preview="workspace-teaser" playOnView />
+          <div className="poster-stack">
+            <img className="poster-still only-light" src="/media/workspace-result-light.webp" alt={home.workspaceAlt}
+              width="1152" height="648" decoding="async" />
+            <img className="poster-still only-dark" src="/media/workspace-result-dark.webp" alt={home.workspaceAlt}
+              width="1152" height="648" decoding="async" />
+          </div>
         </figure>
-        <MediaLink source="/media/product-demo.mp4" poster="/media/workspace.webp" title={home.recording}
+        <MediaLink source="/media/product-demo.mp4" poster="/media/product-demo-poster.webp" title={home.recording}
           className="arrow-link mt-4">
           {home.recording}<ArrowRight size={16} aria-hidden="true" />
         </MediaLink>
@@ -93,7 +98,7 @@ function TeamSection() {
           <SiteLink page="cases" hash="capability-sharing" className="feature-row"
             onPointerEnter={hoverPreview} onPointerLeave={stopPreview}>
             <div className="feature-media">
-              <Poster name="skills" alt={home.skillsAlt} preview="skills-preview" />
+              <Poster name="skills" darkName="skills-dark" alt={home.skillsAlt} />
             </div>
             <div className="feature-caption">
               <h3>{home.share}</h3>
@@ -104,7 +109,7 @@ function TeamSection() {
           <a className="feature-row feature-row--connect" href={docsPath(locale, 'user-guide/mcp/connect-and-manage/')}
             onPointerEnter={hoverPreview} onPointerLeave={stopPreview}>
             <div className="feature-media">
-              <Poster name="connections" alt={home.connectionsAlt} preview="connections-preview" />
+              <Poster name="connections" darkName="connections-dark" alt={home.connectionsAlt} />
             </div>
             <div className="feature-caption">
               <h3>{home.connect}</h3>
@@ -132,12 +137,18 @@ function UseCasePreview() {
             const Icon = caseIcons[id]
             return (
               <article className="scenario-card" data-case={id} key={id}>
-                <div className="scenario-top">
-                  <span className="icon-tile" aria-hidden="true"><Icon size={22} strokeWidth={1.6} /></span>
-                  <span className="chip">{audience}</span>
+                <div className="scenario-body">
+                  <div className="scenario-top">
+                    <span className="icon-tile" aria-hidden="true"><Icon size={22} strokeWidth={1.6} /></span>
+                    <span className="chip">{audience}</span>
+                  </div>
+                  <h3><SiteLink page="cases" hash={id}>{title}<ArrowUpRight size={18} aria-hidden="true" /></SiteLink></h3>
+                  <p className="scenario-output">{output}</p>
                 </div>
-                <h3><SiteLink page="cases" hash={id}>{title}<ArrowUpRight size={18} aria-hidden="true" /></SiteLink></h3>
-                <p className="scenario-output">{output}</p>
+                <div className="scenario-media" aria-hidden="true">
+                  <img className="only-light" src={`/media/case-${id}.webp`} alt="" loading="lazy" decoding="async" />
+                  <img className="only-dark" src={`/media/case-${id}-dark.webp`} alt="" loading="lazy" decoding="async" />
+                </div>
               </article>
             )
           })}
@@ -159,12 +170,11 @@ function FilmSection() {
         <div className="film-copy">
           <p className="eyebrow">{home.film}</p>
           <h2 className="h2" id="film-title">{home.reelOne}<br /><span className="text-accent">{home.reelTwo}</span></h2>
-          <p>{home.filmNote}</p>
         </div>
-        <MediaLink source="/media/linksense-intro-v6.mp4" poster="/media/reel.webp" title={home.film} label={home.play}
-          subtitle={home.filmNote} className="film-link">
-          <img src="/media/reel.webp" alt="" width="1440" height="810" loading="lazy" decoding="async" />
-          <span className="film-pill"><Play size={18} fill="currentColor" aria-hidden="true" />{home.play}</span>
+        <MediaLink source="/media/linksense-intro.mp4" poster="/media/reel.webp" title={home.film} label={home.play}
+          className="film-link">
+          <img className="only-light" src="/media/reel.webp" alt="" width="1440" height="810" loading="lazy" decoding="async" />
+          <img className="only-dark" src="/media/reel-dark.webp" alt="" width="1440" height="810" loading="lazy" decoding="async" />
         </MediaLink>
       </div>
     </section>
@@ -192,7 +202,7 @@ function ClosingCta() {
   return (
     <section className="closing" aria-labelledby="closing-title">
       <div className="container closing-inner">
-        <img src="/brand/linksense-icon.svg" alt="" className="closing-icon" width="64" height="64" loading="lazy" />
+        <img src="/brand/linksense-icon.png" alt="" className="closing-icon" width="64" height="64" loading="lazy" />
         <h2 className="h2" id="closing-title">{copy.footer.titleOne}<br /><span className="text-accent">{copy.footer.titleTwo}</span></h2>
         <div className="hero-actions">
           <a className="btn" href={productLinks.demo}>{copy.nav.demo}<ArrowUpRight size={17} aria-hidden="true" /></a>

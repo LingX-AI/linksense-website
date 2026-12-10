@@ -20,11 +20,12 @@ export function stopPreview(event: PointerEvent<HTMLElement>) {
   event.currentTarget.querySelector('video')?.pause()
 }
 
-export function Poster({ name, alt, preview, playOnView = false }: {
+export function Poster({ name, alt, preview, playOnView = false, darkName }: {
   name: string
   alt: string
   preview?: string
   playOnView?: boolean
+  darkName?: string
 }) {
   const clip = useRef<HTMLVideoElement>(null)
   useEffect(() => {
@@ -58,7 +59,8 @@ export function Poster({ name, alt, preview, playOnView = false }: {
   }, [playOnView])
   return (
     <div className="poster-stack">
-      <img src={`/media/${name}.webp`} alt={alt} className="poster-still" width="1152" height="548" loading="lazy" decoding="async" />
+      <img src={`/media/${name}.webp`} alt={alt} className={`poster-still${darkName ? ' only-light' : ''}`} width="1152" height="648" loading="lazy" decoding="async" />
+      {darkName && <img src={`/media/${darkName}.webp`} alt={alt} className="poster-still only-dark" width="1152" height="648" loading="lazy" decoding="async" />}
       {preview && <video ref={clip} aria-hidden="true" tabIndex={-1} src={`/media/${preview}.mp4`}
         width="1152" height="548" preload="none" muted loop={!playOnView} playsInline className="poster-preview"
         onPlaying={({ currentTarget }) => { currentTarget.dataset.playing = '' }}
