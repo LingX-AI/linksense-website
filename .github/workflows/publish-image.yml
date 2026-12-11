@@ -28,5 +28,7 @@ jobs:
           tags: |
             ghcr.io/lingx-ai/linksense-website:latest
             ghcr.io/lingx-ai/linksense-website:sha-${{ github.sha }}
+          build-args: |
+            VITE_SITE_URL=https://linksense.org
           cache-from: type=gha
           cache-to: type=gha,mode=max
