@@ -918,6 +918,11 @@ a.hero-action-note:hover { text-decoration: underline; text-underline-offset: .2
   .film-dialog { padding: .5rem; }
 }
 
+@media (max-width: 22.999rem) {
+  .header-inner .site-brand { min-width: 2.75rem; justify-content: center; }
+  .header-inner .brand-word { display: none; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .btn:active { transform: translateY(1px); }
   @keyframes rise {
