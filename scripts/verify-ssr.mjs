@@ -50,7 +50,9 @@ try {
       if (!process.env.VITE_SITE_URL) assert.ok(html.includes('noindex, nofollow'), path)
       if (!suffix) {
         assert.ok(html.includes('WorkBuddy') && html.includes('ChatGPT Enterprise'), `Product positioning missing on ${path}`)
-        assert.ok(html.includes('src="/media/workspace-result.webp"'), `Workspace still missing on ${path}`)
+        for (const theme of ['light', 'dark']) {
+          assert.ok(html.includes(`src="/media/workspace-result-${theme}.webp"`), `Missing ${theme} workspace still on ${path}`)
+        }
         for (const anchor of ['procurement', 'reporting', 'knowledge']) {
           assert.ok(html.includes(`href="${prefix}/use-cases#${anchor}"`), `Localized use case missing on ${path}`)
         }
@@ -75,7 +77,7 @@ try {
   const brandArt = await request('/media/social.jpg')
   assert.equal(brandArt.status, 200)
   assert.equal(brandArt.headers.get('content-type'), 'image/jpeg')
-  const film = await fetch(`${origin}/media/linksense-intro-v6.mp4`, {
+  const film = await fetch(`${origin}/media/linksense-intro.mp4`, {
     headers: { Range: 'bytes=0-255' }, signal: AbortSignal.timeout(5000),
   })
   assert.equal(film.status, 206)
