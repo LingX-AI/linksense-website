@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight, ClipboardList, FileText, Server, UserCheck } 
 import { getUseCases } from '../content'
 import { docsPath, productLinks } from '../lib/site'
 import { useSite } from '../lib/use-site'
+import { InstallCommand } from './install-command'
 import { GovernanceDetails, Hero, SectionHead } from './visuals'
 
 export function CasesPage() {
@@ -70,7 +71,8 @@ export function HostingPage() {
   ]
   return (
     <>
-      <Hero kind="hosting" title={[hosting.titleOne, hosting.titleTwo]} intro={[hosting.introOne, hosting.introTwo]}>
+      <Hero kind="hosting" title={[hosting.titleOne, hosting.titleTwo]} intro={[hosting.introOne, hosting.introTwo]}
+        afterIntro={<InstallCommand hosting={hosting} />}>
         <a className="btn" href="#profiles">{hosting.compare}<ArrowRight size={17} aria-hidden="true" /></a>
         <a className="btn btn--secondary" href={productLinks.github}>{hosting.source}<ArrowUpRight size={15} aria-hidden="true" /></a>
       </Hero>

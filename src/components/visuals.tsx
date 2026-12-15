@@ -52,12 +52,13 @@ function HeroBackground() {
   )
 }
 
-export function Hero({ kind, title, intro, rail, beforeTitle, children }: {
+export function Hero({ kind, title, intro, rail, beforeTitle, afterIntro, children }: {
   kind: 'home' | 'cases' | 'hosting'
   title: [string, string]
   intro: [string, string]
   rail?: ReactNode
   beforeTitle?: ReactNode
+  afterIntro?: ReactNode
   children?: ReactNode
 }) {
   return (
@@ -72,6 +73,7 @@ export function Hero({ kind, title, intro, rail, beforeTitle, children }: {
             <span className="block text-accent">{title[1]}</span>
           </h1>
           <p className="lead hero-lead">{intro[0]} {intro[1]}</p>
+          {afterIntro}
           <div className="hero-actions">{children}</div>
         </div>
       </div>

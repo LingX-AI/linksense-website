@@ -64,6 +64,13 @@ try {
           assert.ok(html.includes(`id="${anchor}"`), `Linked example is missing on ${path}`)
         }
       }
+      if (suffix === '/self-hosted') {
+        const hero = html.slice(html.indexOf('<h1'), html.indexOf('id="profiles"'))
+        assert.ok(hero.replace(/<wbr\s*\/?>/g, '').includes('curl -fsSL https://linksense.org/manager/install.sh | sh'), path)
+        for (const edition of ['core', 'full']) {
+          assert.ok(html.includes(`href="${docs}deploy/${edition}/"`), `Missing ${edition} guide on ${path}`)
+        }
+      }
     }
   }
   const alias = await request('/en/use-cases')

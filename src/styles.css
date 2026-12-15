@@ -442,6 +442,15 @@ a.hero-action-note:hover { text-decoration: underline; text-underline-offset: .2
 }
 .hero--cases .hero-copy, .hero--hosting .hero-copy { max-width: 52rem; }
 .hero--cases .hero-title, .hero--hosting .hero-title { font-size: clamp(2.75rem, 1.5rem + 3.15vw, 4.25rem); }
+.hero--hosting .hero-copy { min-width: 0; }
+@media (min-width: 72rem) {
+  .hero--hosting .hero-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 52%;
+    column-gap: 2.5rem;
+    max-width: none;
+  }
+}
 
 .hero-bg {
   position: absolute;
