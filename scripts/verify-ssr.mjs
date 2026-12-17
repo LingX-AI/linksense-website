@@ -54,6 +54,14 @@ try {
       if (!process.env.VITE_SITE_URL) assert.ok(html.includes('noindex, nofollow'), path)
       if (!suffix) {
         assert.ok(html.includes('WorkBuddy') && html.includes('ChatGPT Enterprise'), `Product positioning missing on ${path}`)
+        const film = locale === 'zh-CN'
+          ? '/media/linksense-intro-zh-CN.mp4'
+          : '/media/linksense-intro-en-US.mp4'
+        const otherFilm = locale === 'zh-CN'
+          ? '/media/linksense-intro-en-US.mp4'
+          : '/media/linksense-intro-zh-CN.mp4'
+        assert.ok(html.includes(`href="${film}"`), `Localized introduction film missing on ${path}`)
+        assert.ok(!html.includes(`href="${otherFilm}"`), `Wrong introduction film on ${path}`)
         for (const theme of ['light', 'dark']) {
           assert.ok(html.includes(`src="/media/workspace-result-${theme}.webp"`), `Missing ${theme} workspace still on ${path}`)
         }
@@ -97,7 +105,11 @@ try {
     assert.equal(asset.headers.get('content-type'), type, path)
     await asset.arrayBuffer()
   }
-  for (const path of ['/media/linksense-intro.mp4', '/media/product-demo.mp4']) {
+  for (const path of [
+    '/media/linksense-intro-en-US.mp4',
+    '/media/linksense-intro-zh-CN.mp4',
+    '/media/product-demo.mp4',
+  ]) {
     const film = await fetch(`${origin}${path}`, {
       headers: { Range: 'bytes=0-255' }, signal: AbortSignal.timeout(5000),
     })

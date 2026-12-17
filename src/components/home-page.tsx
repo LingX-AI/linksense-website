@@ -162,8 +162,11 @@ function UseCasePreview() {
 }
 
 function FilmSection() {
-  const { copy } = useSite()
+  const { copy, locale } = useSite()
   const home = copy.home
+  const source = locale === 'zh'
+    ? '/media/linksense-intro-zh-CN.mp4'
+    : '/media/linksense-intro-en-US.mp4'
   return (
     <section className="section section--film" aria-labelledby="film-title">
       <div className="container film-grid">
@@ -171,7 +174,7 @@ function FilmSection() {
           <p className="eyebrow">{home.film}</p>
           <h2 className="h2" id="film-title">{home.reelOne}<br /><span className="text-accent">{home.reelTwo}</span></h2>
         </div>
-        <MediaLink source="/media/linksense-intro.mp4" poster="/media/reel.webp" title={home.film} label={home.play}
+        <MediaLink source={source} poster="/media/reel.webp" title={home.film} label={home.play}
           className="film-link">
           <img className="only-light" src="/media/reel.webp" alt="" width="1440" height="810" loading="lazy" decoding="async" />
           <img className="only-dark" src="/media/reel-dark.webp" alt="" width="1440" height="810" loading="lazy" decoding="async" />
