@@ -104,8 +104,10 @@ export function MediaLink({ source, poster, title, label = title, subtitle, clas
     if (panel.open) return
     setFailed(false)
     clip.poster = poster
-    if (!clip.hasAttribute('src') || clip.error) clip.src = source
-    else if (clip.readyState > 0) clip.currentTime = 0
+    if (clip.dataset.source !== source || clip.error) {
+      clip.src = source
+      clip.dataset.source = source
+    } else if (clip.readyState > 0) clip.currentTime = 0
     panel.showModal()
     panel.querySelector<HTMLElement>('button')?.focus()
     void clip.play().catch(() => { if (clip.error && panel.open) setFailed(true) })
