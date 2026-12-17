@@ -15,5 +15,5 @@ The marketing site takes its visual direction from the public [OpenBot homepage]
 - The new mark was composited into the existing introduction film (`linksense-intro.mp4`). The workspace demo (`product-demo.mp4`) was re-rendered from a copy of the composition in `~/c/linksense-motion`. Its on-screen workspace, end card, and poster use the new mark. Both videos retain their original audio and duration.
 - The introduction film has English on-screen text. Its music is **Sonor #2**, Eugenio Mininni, under the [Mixkit Stock Music Free License](https://mixkit.co/license/modal/musicFree/).
 - `workspace-teaser.mp4` is a shortened, silent version of `workspace-preview.mp4`; `workspace-result.webp` is a frame from the end of `product-demo.mp4`. The hero background is the vendored GradientWaves canvas from the React Bits registry, recolored for LinkSense. It is kept as JavaScript with a local type declaration; the shader itself is not type-checked. No OpenBot images or client code are shipped.
-- Deliverable illustrations use example data. The previous blue signal artwork (`signal.webp`) and the two square menu artworks are no longer referenced by the current pages.
-- The bundled Inter font includes its [OFL license](../public/fonts/Inter-LICENSE.txt).
+- Deliverable illustrations use example data. The previous blue signal artwork and the two square menu artworks have been removed.
+- The bundled Inter font includes its [OFL license](../public/fonts/Inter-LICENSE.txt). The earlier Baloo 2 display font is no longer used and has been removed.
