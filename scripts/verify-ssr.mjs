@@ -46,6 +46,10 @@ try {
       assert.ok(title.includes(heading), `SSR heading missing on ${path}`)
       assert.ok(html.includes(`href="${docs}"`), `Documentation link missing on ${path}`)
       assert.ok(html.includes('name="description"'), path)
+      assert.ok(html.includes('href="/brand/linksense-icon.png"'), `Brand favicon missing on ${path}`)
+      assert.equal(html.match(/src="\/brand\/linksense-lockup-light\.png"/g)?.length, 3, `Light header, menu, and footer logos missing on ${path}`)
+      assert.equal(html.match(/src="\/brand\/linksense-lockup-dark\.png"/g)?.length, 3, `Dark header, menu, and footer logos missing on ${path}`)
+      assert.equal(html.match(/src="\/brand\/linksense-icon\.png"/g)?.length, suffix ? 3 : 4, `Brand icons missing on ${path}`)
       assert.ok(html.includes('name="color-scheme" content="light dark"'), `System theme default missing on ${path}`)
       if (!process.env.VITE_SITE_URL) assert.ok(html.includes('noindex, nofollow'), path)
       if (!suffix) {
@@ -81,15 +85,26 @@ try {
   assert.ok((await invalid.text()).includes('Page not found'))
   assert.equal((await request('/doc/deploy/core')).status, 404)
 
-  const brandArt = await request('/media/social.jpg')
-  assert.equal(brandArt.status, 200)
-  assert.equal(brandArt.headers.get('content-type'), 'image/jpeg')
-  const film = await fetch(`${origin}/media/linksense-intro.mp4`, {
-    headers: { Range: 'bytes=0-255' }, signal: AbortSignal.timeout(5000),
-  })
-  assert.equal(film.status, 206)
-  assert.equal((await film.arrayBuffer()).byteLength, 256)
-  console.log('18 localized pages verified in SSR HTML; homepage story, example links, redirect, 404, social image, and video range request passed.')
+  for (const [path, type] of [
+    ['/brand/linksense-icon.png', 'image/png'],
+    ['/brand/linksense-lockup-light.png', 'image/png'],
+    ['/brand/linksense-lockup-dark.png', 'image/png'],
+    ['/favicon.ico', 'image/vnd.microsoft.icon'],
+    ['/media/social.jpg', 'image/jpeg'],
+  ]) {
+    const asset = await request(path)
+    assert.equal(asset.status, 200, path)
+    assert.equal(asset.headers.get('content-type'), type, path)
+    await asset.arrayBuffer()
+  }
+  for (const path of ['/media/linksense-intro.mp4', '/media/product-demo.mp4']) {
+    const film = await fetch(`${origin}${path}`, {
+      headers: { Range: 'bytes=0-255' }, signal: AbortSignal.timeout(5000),
+    })
+    assert.equal(film.status, 206, path)
+    assert.equal((await film.arrayBuffer()).byteLength, 256, path)
+  }
+  console.log('18 localized pages verified in SSR HTML; homepage story, example links, redirect, 404, brand and social images, and video range request passed.')
 } finally {
   server.kill()
   await closed

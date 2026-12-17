@@ -17,7 +17,6 @@ export const Route = createRootRoute({
       { rel: 'stylesheet', href: stylesheet },
       { rel: 'icon', type: 'image/png', href: '/brand/linksense-icon.png' },
       { rel: 'preload', as: 'font', href: '/fonts/Inter-Latin.woff2', type: 'font/woff2', crossOrigin: 'anonymous' },
-      { rel: 'preload', as: 'font', href: '/fonts/Baloo2-Latin.woff2', type: 'font/woff2', crossOrigin: 'anonymous' },
     ],
   }),
   shellComponent: RootDocument,

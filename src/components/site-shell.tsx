@@ -36,11 +36,15 @@ export function SiteLink({ page, language, hash, children, ...props }: {
 
 function Brand() {
   return (
-    <>
-      <img className="brand-mark only-light" src="/brand/linksense-icon.png" alt="" width="37" height="37" aria-hidden="true" />
-      <img className="brand-mark only-dark" src="/brand/linksense-icon-dark.png" alt="" width="37" height="37" aria-hidden="true" />
-      <span className="brand-word">LinkSense</span>
-    </>
+    <span className="brand-lockup">
+      <span className="brand-asset only-light">
+        <img src="/brand/linksense-lockup-light.png" alt="" width="960" height="180" />
+      </span>
+      <span className="brand-asset only-dark">
+        <img src="/brand/linksense-lockup-dark.png" alt="" width="960" height="180" />
+      </span>
+      <img className="brand-icon-only" src="/brand/linksense-icon.png" alt="" width="256" height="256" />
+    </span>
   )
 }
 

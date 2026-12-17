@@ -1,23 +1,22 @@
 # Deployment
 
-The site runs on the `linksense-dev-server` host as a pull-only Docker Compose service.
+The marketing site runs as a pull-only Docker Compose service on two hosts. `linksense.org` is served by the production host; the dev server keeps a separate preview deployment.
 
-| | |
-| --- | --- |
-| URL | <http://192.168.2.210:19010/> |
-| Host | `linksense-dev-server` (`root@192.168.2.210`) |
-| Compose file | `/root/devops/linksense-website/docker-compose.yml` |
-| Compose project / service | `linksense-website` / `web` |
-| Port | `19010:3000` |
-| Runtime | Nitro node-server, `NITRO_HOST=0.0.0.0`, `NITRO_PORT=3000` |
-| Restart / logs | `restart: unless-stopped`; json-file, 10 MB × 3 |
-| Image | `ghcr.io/lingx-ai/linksense-website` (public GHCR package) |
-| Tags | `latest` and `sha-<full commit>`; linux/amd64 |
-| Build | `.github/workflows/publish-image.yml` on every push to `main` |
+| | Production | Dev server |
+| --- | --- | --- |
+| URL | <https://linksense.org/> | <http://192.168.2.210:19010/> |
+| Host | `c-ciss-prod-server` (`root@47.239.171.167`) | `linksense-dev-server` (`root@192.168.2.210`) |
+| Compose file | `/root/devops/linksense-website-staging/docker-compose.yml` | `/root/devops/linksense-website/docker-compose.yml` |
+| Compose project / service | `linksense-website-staging` / `web` | `linksense-website` / `web` |
+| Port | `127.0.0.1:39032:3000` | `19010:3000` |
 
-The compose file pins a `sha-` tag. Do not build on the server and do not deploy `latest` in production-like environments; use the immutable commit tag and keep the previous image for rollback.
+Host Nginx on `c-ciss-prod-server` proxies `/` and the non-documentation routes to `127.0.0.1:39032`; `/doc/` and its assets are proxied to the static documentation container on `127.0.0.1:39031`.
 
-## Update
+Runtime: Nitro node-server, `NITRO_HOST=0.0.0.0`, `NITRO_PORT=3000`. Restart policy: `unless-stopped`; json-file logs, 10 MB × 3. Image: `ghcr.io/lingx-ai/linksense-website` (public GHCR package), tags `latest` and `sha-<full commit>`, linux/amd64. Build: `.github/workflows/publish-image.yml` on every push to `main`.
+
+The compose file pins a `sha-` tag. Do not build on the server and do not deploy `latest` in production; use the immutable commit tag and keep the previous compose file for rollback.
+
+## Update production
 
 1. Push the commit to `main`. On this Mac GitHub pushes go through the local proxy:
 
@@ -34,11 +33,11 @@ The compose file pins a `sha-` tag. Do not build on the server and do not deploy
    gh run watch <run-id> --exit-status
    ```
 
-3. Deploy that tag on the server. Back up the current compose first, then replace the image tag:
+3. Deploy that tag on `c-ciss-prod-server`. Back up the current compose first, then replace the image tag:
 
    ```bash
-   ssh root@192.168.2.210
-   cd /root/devops/linksense-website
+   ssh root@47.239.171.167
+   cd /root/devops/linksense-website-staging
    cp -n docker-compose.yml docker-compose.yml.bak-<previous-sha>
    sed -i 's|ghcr.io/lingx-ai/linksense-website:sha-[0-9a-f]*|ghcr.io/lingx-ai/linksense-website:sha-<full commit>|' docker-compose.yml
    docker compose pull web
@@ -49,21 +48,21 @@ The compose file pins a `sha-` tag. Do not build on the server and do not deploy
 4. Verify the new build rather than only the container status:
 
    ```bash
-   curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:19010/
-   curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:19010/zh
-   curl -fsS http://127.0.0.1:19010/ | grep -o 'linksense-lockup-light.svg' | head -1
-   curl -s -o /dev/null -w '%{http_code}\n' -H 'Range: bytes=0-255' http://127.0.0.1:19010/media/product-demo.mp4
+   curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:39032/
+   curl -fsS -o /dev/null -w '%{http_code}\n' https://linksense.org/zh
+   curl -fsS https://linksense.org/ | grep -o 'linksense-lockup-light.png' | head -1
+   curl -s -o /dev/null -w '%{http_code}\n' -H 'Range: bytes=0-255' https://linksense.org/media/product-demo.mp4
    docker compose logs --tail=20 web
    ```
 
-   Expect 200s, the current logo/asset paths in the HTML, a 206 for the video range, and a listening log line. Check <http://192.168.2.210:19010/> from outside the host as well.
+   Expect 200s, the current logo/asset paths in the HTML, a 206 for the video range, and a listening log line. Check <https://linksense.org/> from outside the host as well.
 
 ## Rollback
 
 The previous image is kept locally. Restore the backed-up compose file (or set its `image:` back to the previous `sha-` tag) and recreate the service:
 
 ```bash
-cd /root/devops/linksense-website
+   cd /root/devops/linksense-website-staging
 cp docker-compose.yml.bak-<previous-sha> docker-compose.yml
 docker compose up -d web
 ```
@@ -74,4 +73,4 @@ Do not run host-wide `docker system prune`; other stacks share this host on port
 
 - The GHCR package is public; anonymous `docker compose pull` works. The local `gh` token has no `read:packages` scope, so do not rely on `gh api` to inspect or change package visibility — use an anonymous pull or the GitHub UI.
 - Compose file history: `docker-compose.yml.bak-<sha>` is the rollback config for that tag.
-- Deployed 2026-11-19: `sha-a8c66d6039c5bc77a95d6942725d0d6693afb57a` (commit `a8c66d6`). Previous: `sha-8a13f5df0c1fa94bb4b66849f5466fe9b0b2c546`.
+- The dev-server deployment on `192.168.2.210:19010` is updated separately from the production deployment and is not changed by the production steps above.
